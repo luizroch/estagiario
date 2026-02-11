@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estagiário Bot - Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon">🤖</span>
+          <h1>Estagiário Bot</h1>
+        </div>
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-value" id="stat-total">0</span>
+            <span class="stat-label">Comentários</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-responded">0</span>
+            <span class="stat-label">Respondidos</span>
+          </div>
+          <div class="stat-item stat-highlight">
+            <span class="stat-value" id="stat-pending">0</span>
+            <span class="stat-label">Pendentes</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-requests">0</span>
+            <span class="stat-label">Pedidos</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-today">0</span>
+            <span class="stat-label">Hoje</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="pending">
+        ⏳ Pendentes
+        <span class="tab-badge" id="pending-badge">0</span>
+      </button>
+      <button class="tab" data-tab="requests">
+        📝 Pedidos de React
+      </button>
+      <button class="tab" data-tab="history">
+        📋 Histórico
+      </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Pending Tab -->
+      <section class="tab-content active" id="tab-pending">
+        <div id="pending-list" class="cards-list">
+          <div class="empty-state">
+            <span class="empty-icon">✅</span>
+            <p>Nenhum comentário pendente de aprovação</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Requests Tab -->
+      <section class="tab-content" id="tab-requests">
+        <div id="requests-list" class="cards-list">
+          <div class="empty-state">
+            <span class="empty-icon">📝</span>
+            <p>Nenhum pedido de react ainda</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- History Tab -->
+      <section class="tab-content" id="tab-history">
+        <div id="history-list" class="cards-list">
+          <div class="empty-state">
+            <span class="empty-icon">📋</span>
+            <p>Histórico vazio</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
