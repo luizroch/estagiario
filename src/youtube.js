@@ -1,7 +1,17 @@
 const { google } = require('googleapis');
 const { getAuthClient } = require('./auth');
 
-function getYouTube() {
+const API_KEY = process.env.YOUTUBE_API_KEY;
+
+// Leitura: usa API key (mais econômico). Escrita: usa OAuth2.
+function getYouTubeRead() {
+    if (API_KEY) {
+        return google.youtube({ version: 'v3', auth: API_KEY });
+    }
+    return google.youtube({ version: 'v3', auth: getAuthClient() });
+}
+
+function getYouTubeWrite() {
     return google.youtube({ version: 'v3', auth: getAuthClient() });
 }
 
@@ -9,7 +19,7 @@ function getYouTube() {
  * Busca comentários de um vídeo específico
  */
 async function getVideoComments(videoId, maxResults = 100) {
-    const youtube = getYouTube();
+    const youtube = getYouTubeRead();
     const comments = [];
     let pageToken = null;
 
@@ -50,7 +60,7 @@ async function getVideoComments(videoId, maxResults = 100) {
  * Busca os vídeos mais recentes do canal
  */
 async function getRecentVideos(channelId, maxResults = 10) {
-    const youtube = getYouTube();
+    const youtube = getYouTubeRead();
 
     try {
         const response = await youtube.search.list({
@@ -100,7 +110,7 @@ async function getChannelComments(channelId, maxVideos = 5, commentsPerVideo = 5
  * Responde a um comentário
  */
 async function replyToComment(parentId, text) {
-    const youtube = getYouTube();
+    const youtube = getYouTubeWrite();
 
     try {
         const response = await youtube.comments.insert({
